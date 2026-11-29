@@ -15,7 +15,7 @@ class ProfileApiTest extends IntegrationTest {
         assertThat(r.status()).isEqualTo(200);
         assertThat(r.data().get("education").asText()).isEqualTo("석사");
         assertThat(r.data().get("total_career_months").asInt()).isEqualTo(40);
-        assertThat(r.data().get("skill_description").asText()).isEqualTo("Java, SQL 및 프로젝트 협업 경험");
+        assertThat(r.data().get("skill_description").asText()).isEqualTo("Java, JPA, SQL 및 프로젝트 협업 경험");
         Map<String, Object> clear = new HashMap<>();
         clear.put("skill_description", null);
         assertThat(patchAs("/api/v1/employees/me", "demo03", clear).data().get("skill_description").isNull()).isTrue();

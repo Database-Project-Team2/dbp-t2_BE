@@ -35,10 +35,11 @@ class EmployeeQueryApiTest extends IntegrationTest {
 
     @Test
     void 기술은_여러_개_AND_부분_일치() {
-        assertThat(logins(getAs("/api/v1/employees?skill=Java&skill=SQL", "demo01"))).hasSize(9).doesNotContain("demo09");
-        assertThat(logins(getAs("/api/v1/employees?skill=java", "demo01"))).as("대소문자 무시").hasSize(9);
+        assertThat(logins(getAs("/api/v1/employees?skill=Java&skill=SQL", "demo01"))).containsExactly("demo01", "demo02", "demo03");
+        assertThat(logins(getAs("/api/v1/employees?skill=java", "demo01"))).as("대소문자 무시").hasSize(3);
         assertThat(logins(getAs("/api/v1/employees?skill=Java&skill=Python", "demo01"))).isEmpty();
-        assertThat(logins(getAs("/api/v1/employees?skill=협업", "demo01"))).hasSize(9);
+        assertThat(logins(getAs("/api/v1/employees?skill=sql", "demo01"))).hasSize(6).doesNotContain("demo09");
+        assertThat(logins(getAs("/api/v1/employees?skill=java&assigned=false", "demo01"))).as("시나리오 2: Java + 미투입").containsExactly("demo03");
     }
 
     @Test

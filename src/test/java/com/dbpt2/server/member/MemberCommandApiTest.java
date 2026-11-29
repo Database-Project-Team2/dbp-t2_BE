@@ -131,7 +131,7 @@ class MemberCommandApiTest extends IntegrationTest {
         assertThat(names).contains("김민준", "이서연").doesNotContain("박지훈", "임현우", "한지민");
         assertThat(r.data().get(0).has("skill_description")).isTrue();
         assertThat(getAs("/api/v1/projects/" + projectId + "/member-candidates?employee_name=임현우", "demo01").data()).isEmpty();
-        assertThat(getAs("/api/v1/projects/" + projectId + "/member-candidates?skill=java&skill=sql&employee_no=2025", "demo01").data()).hasSize(3);
+        assertThat(getAs("/api/v1/projects/" + projectId + "/member-candidates?skill=java&skill=sql", "demo01").data()).hasSize(2);
         assertThat(getAs("/api/v1/projects/999/member-candidates", "demo01").status()).isEqualTo(404);
     }
 
